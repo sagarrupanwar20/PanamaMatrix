@@ -11,7 +11,7 @@ public class App {
 
         try (Arena arena = Arena.ofConfined()) {
 
-            long memorySize = 1024 * 1024;
+            long memorySize = 256L * 1024 * 1024;
 
             MemorySegment segment = arena.allocate(memorySize);
 
@@ -25,6 +25,7 @@ public class App {
             System.out.println(segment.get(ValueLayout.JAVA_FLOAT, 4));
             System.out.println(segment.get(ValueLayout.JAVA_FLOAT, 8));
 
+            System.out.println("Allocated Memory: 256 MB");
             System.out.println("Memory allocated successfully!");
         }
     }
